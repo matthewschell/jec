@@ -4,7 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Site Manager | Johnston Electrical &amp; Contracting</title>
+  <title>JEC Admin | Johnston Electrical &amp; Contracting</title>
+  <meta name="application-name" content="JEC Admin">
+  <meta name="apple-mobile-web-app-title" content="JEC Admin">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#333333">
+  <link rel="manifest" href="/admin/manifest.webmanifest">
   <link href="/admin/config.json" type="application/json" rel="cms-config-url">
 
   <link rel="apple-touch-icon" sizes="180x180" href="/pai/favicon/apple-touch-icon.png">
@@ -53,16 +58,34 @@
   <div id="nc-root"></div>
   <script data-cfasync="false">
     (function () {
-      var BRAND_TITLE = 'Site Manager | Johnston Electrical & Contracting';
+      var BRAND_NAME = 'JEC Admin';
+      var BRAND_TITLE = 'JEC Admin | Johnston Electrical & Contracting';
       var SVELTIA_TEXT_RE = /^(?:powered by sveltia(?:\s+cms)?|about sveltia(?:\s+cms)?|sveltia\s+cms|release notes|join discord|report an issue|documentation|keyboard shortcuts?)$/i;
       var POWERED_BY_RE = /powered by sveltia/i;
+      var SVELTIA_BRAND_RE = /Sveltia\s+CMS/gi;
+      var MANIFEST_HREF = '/admin/manifest.webmanifest';
+
+      function ensureManifest() {
+        var links = document.head.querySelectorAll('link[rel="manifest"]');
+        for (var i = 0; i < links.length; i++) {
+          var href = links[i].getAttribute('href') || '';
+          if (href !== MANIFEST_HREF) {
+            links[i].parentNode.removeChild(links[i]);
+          }
+        }
+      }
 
       function scrubBranding(root) {
+        ensureManifest();
+
         if (document.title && /sveltia/i.test(document.title)) {
-          document.title = BRAND_TITLE;
+          document.title = /Sveltia\s+CMS/i.test(document.title)
+            ? document.title.replace(SVELTIA_BRAND_RE, BRAND_NAME)
+            : BRAND_TITLE;
         }
         if (!root || !root.querySelectorAll) return;
 
+        // 1. Hide Sveltia attribution & external links before text replacement
         var candidates = root.querySelectorAll(
           'a, p, span, small, div[role="menuitem"], button[role="menuitem"], li[role="menuitem"], footer'
         );
@@ -79,6 +102,37 @@
             el.style.display = 'none';
           }
         }
+
+        // 2. Rebrand remaining visible "Sveltia CMS" strings (e.g. mobile banner/dialog)
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        var node;
+        while ((node = walker.nextNode())) {
+          var parent = node.parentElement;
+          if (!parent) continue;
+          if (parent.closest('script, style, textarea, input, [contenteditable], [data-jec-hidden="true"]')) {
+            continue;
+          }
+          var val = node.nodeValue;
+          if (val && SVELTIA_BRAND_RE.test(val)) {
+            SVELTIA_BRAND_RE.lastIndex = 0;
+            var nextVal = val.replace(SVELTIA_BRAND_RE, BRAND_NAME);
+            if (nextVal !== val) {
+              node.nodeValue = nextVal;
+            }
+          }
+        }
+
+        // 3. Rebrand alt / aria-label attributes if present
+        var labeled = root.querySelectorAll('[alt*="Sveltia" i], [aria-label*="Sveltia" i]');
+        for (var j = 0; j < labeled.length; j++) {
+          ['alt', 'aria-label'].forEach(function (attr) {
+            var attrVal = labeled[j].getAttribute(attr);
+            if (attrVal && SVELTIA_BRAND_RE.test(attrVal)) {
+              SVELTIA_BRAND_RE.lastIndex = 0;
+              labeled[j].setAttribute(attr, attrVal.replace(SVELTIA_BRAND_RE, BRAND_NAME));
+            }
+          });
+        }
       }
 
       var observer = new MutationObserver(function () {
@@ -87,6 +141,10 @@
 
       window.addEventListener('DOMContentLoaded', function () {
         scrubBranding(document.body);
+        observer.observe(document.head, {
+          childList: true,
+          subtree: true
+        });
         observer.observe(document.body, {
           childList: true,
           subtree: true,

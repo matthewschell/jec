@@ -1,0 +1,23 @@
+{
+  "name": "JEC Admin",
+  "short_name": "JEC Admin",
+  "description": "Johnston Electrical & Contracting Site Manager",
+  "id": "/admin/",
+  "start_url": "/admin/",
+  "scope": "/admin/",
+  "display": "standalone",
+  "theme_color": "#333333",
+  "background_color": "#ffffff",
+  "icons": [
+    {
+      "src": "/pai/favicon/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/pai/favicon/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
