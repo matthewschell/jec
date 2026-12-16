@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Site Editor | Johnston Electrical &amp; Contracting</title>
+  <title>Site Manager | Johnston Electrical &amp; Contracting</title>
   <link href="/admin/config.json" type="application/json" rel="cms-config-url">
 
   <link rel="apple-touch-icon" sizes="180x180" href="/pai/favicon/apple-touch-icon.png">
@@ -34,10 +34,67 @@
     #nc-root {
       height: 100%;
     }
+
+    /* Keep editor focused strictly on Johnston Electrical & Contracting */
+    a[href*="sveltiacms.app"],
+    a[href*="github.com/sveltia"],
+    a[href*="discord.gg"],
+    [class*="powered-by"],
+    [data-jec-hidden="true"] {
+      display: none !important;
+    }
+
+    img[src*="/pai/logos/logo.webp"] {
+      border-radius: 6px;
+    }
   </style>
 </head>
 <body>
   <div id="nc-root"></div>
+  <script data-cfasync="false">
+    (function () {
+      var BRAND_TITLE = 'Site Manager | Johnston Electrical & Contracting';
+      var SVELTIA_TEXT_RE = /^(?:powered by sveltia(?:\s+cms)?|about sveltia(?:\s+cms)?|sveltia\s+cms|release notes|join discord|report an issue|documentation|keyboard shortcuts?)$/i;
+      var POWERED_BY_RE = /powered by sveltia/i;
+
+      function scrubBranding(root) {
+        if (document.title && /sveltia/i.test(document.title)) {
+          document.title = BRAND_TITLE;
+        }
+        if (!root || !root.querySelectorAll) return;
+
+        var candidates = root.querySelectorAll(
+          'a, p, span, small, div[role="menuitem"], button[role="menuitem"], li[role="menuitem"], footer'
+        );
+        for (var i = 0; i < candidates.length; i++) {
+          var el = candidates[i];
+          if (el.getAttribute('data-jec-hidden') === 'true') continue;
+          if (el.children.length > 2) continue;
+
+          var text = (el.textContent || '').trim();
+          if (!text) continue;
+
+          if (POWERED_BY_RE.test(text) || SVELTIA_TEXT_RE.test(text)) {
+            el.setAttribute('data-jec-hidden', 'true');
+            el.style.display = 'none';
+          }
+        }
+      }
+
+      var observer = new MutationObserver(function () {
+        scrubBranding(document.body);
+      });
+
+      window.addEventListener('DOMContentLoaded', function () {
+        scrubBranding(document.body);
+        observer.observe(document.body, {
+          childList: true,
+          subtree: true,
+          characterData: true
+        });
+      });
+    })();
+  </script>
   <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js" data-cfasync="false"></script>
 </body>
 </html>

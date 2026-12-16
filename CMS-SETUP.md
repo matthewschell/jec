@@ -42,12 +42,13 @@ This repository uses a zero-SaaS, Git-backed setup:
 ## Client Quick-Start Note
 
 1. Visit `https://johnstonelectricalcontracting.com/admin/` and click **Sign in with GitHub**.
-2. Choose a section on the left:
-   - **Top Announcement Bar** — toggle on/off for seasonal bookings, holiday hours, or urgent notices.
-   - **Recent Projects Gallery** — upload photos (automatically converted to fast WebP), write a short SEO description, title, and caption.
+2. Choose a section in the left sidebar:
+   - **Banners & Announcements** — manage both the slim **Top Announcement Bar** (above the menu on both pages) and the bold **Below-Hero Feature Banner** (awards, seasonal bookings, promos, or holiday notices).
+   - **Team Photo & About** — swap the staff/family photo (also updates social share previews and the Lindsay page), edit the Family Commitment intro, and update trust checkmarks.
+   - **Recent Projects** — upload photos (automatically converted to fast WebP), write a short SEO description, title, and caption.
    - **Client Reviews** — add or update customer testimonials.
-   - **Awards & Banner** — add new award years/wins (totals update automatically).
-   - **Community Impact** — update the local initiative highlight box.
-   - **Frequently Asked Questions** — add or update Q&As.
+   - **Awards** — add new award years/wins (totals update automatically across both pages).
+   - **Community Impact** — update the local initiative highlight box across both pages.
    - **Services Lists** — update bullet points in Electrical, General Contracting, and Construction.
+   - **FAQs** — add or update Q&As.
 3. Click **Save** (top right). The live website automatically updates within about 30–60 seconds.

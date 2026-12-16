@@ -1,0 +1,20 @@
+{
+  "photo": "/pai/team2.webp",
+  "photo_alt": "Matt and Caitlin Johnston - Owners of Johnston Electrical in Woodville",
+  "lindsay_photo_alt": "Matt and Caitlin Johnston, owners of Johnston Electrical serving Lindsay Ontario",
+  "intro": "As a **family owned and operated business**, we treat every home we work on as if it were our own. We understand that hiring a contractor requires trust, which is why we prioritize transparent communication, safety, and reliability.",
+  "highlights": [
+    {
+      "label": "Baeumler Approved",
+      "description": "Vetted for quality, insurance, and safety."
+    },
+    {
+      "label": "ESA Licensed",
+      "description": "Fully licensed Electrical Contractors (ECRA/ESA)."
+    },
+    {
+      "label": "Community Focused",
+      "description": "Proudly serving our neighbours in the Kawarthas."
+    }
+  ]
+}

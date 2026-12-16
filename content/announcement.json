@@ -1,9 +1,22 @@
-{
-  "enabled": true,
-  "style": "yellow",
-  "icon": "snowflake",
-  "message": "Happy Holidays and Merry Christmas from Our Family to Yours!",
-  "link_label": "Get a Free Quote",
-  "link_action": "none",
-  "custom_url": ""
+
+  "top_bar": {
+    "enabled": false,
+    "style": "yellow",
+    "icon": "bullhorn",
+    "message": "Now booking Spring electrical & renovation projects across Kawartha Lakes!",
+    "link_label": "Get a Free Quote",
+    "link_action": "quote_modal",
+    "custom_url": ""
+  },
+  "feature_banner": {
+    "enabled": true,
+    "icon": "trophy",
+    "headline": "THANK YOU KAWARTHA LAKES! VOTED #1 AGAIN FOR 2026",
+    "subtext": "6 New Platinum & Gold Wins Just Announced",
+    "highlight_text": "",
+    "append_award_totals": true,
+    "button_label": "See All 20 Awards ↓",
+    "button_action": "awards",
+    "custom_url": ""
+  }
 }

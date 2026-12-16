@@ -5,6 +5,8 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const CONTENT_DIR = path.join(__dirname, 'content');
 const INDEX_PATH = path.join(__dirname, 'index.html');
+const LINDSAY_PATH = path.join(__dirname, 'lindsay-electrician.html');
+const SITE_ORIGIN = 'https://johnstonelectricalcontracting.com';
 
 const ANNOUNCEMENT_ICONS = {
   none: '',
@@ -14,6 +16,10 @@ const ANNOUNCEMENT_ICONS = {
   trophy: 'fas fa-trophy',
   snowflake: 'fas fa-snowflake',
   sun: 'fas fa-sun',
+  star: 'fas fa-star',
+  tools: 'fas fa-tools',
+  home: 'fas fa-home',
+  check: 'fas fa-check-circle',
   info: 'fas fa-info-circle',
 };
 
@@ -74,6 +80,55 @@ export function normalizeAssetPath(assetPath) {
   return trimmed;
 }
 
+export function toAbsoluteSiteUrl(assetPath) {
+  const trimmed = String(assetPath ?? '').trim();
+  if (!trimmed) return '';
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  const cleaned = trimmed.replace(/^\.\//, '/');
+  return `${SITE_ORIGIN}${cleaned.startsWith('/') ? cleaned : `/${cleaned}`}`;
+}
+
+export function renderOgImage(teamData) {
+  const imgUrl = toAbsoluteSiteUrl(teamData?.photo || '/pai/team2.webp');
+  return `    <meta property="og:image" content="${escapeHtml(imgUrl)}">`;
+}
+
+export function renderTwitterImage(teamData) {
+  const imgUrl = toAbsoluteSiteUrl(teamData?.photo || '/pai/team2.webp');
+  return `    <meta name="twitter:image" content="${escapeHtml(imgUrl)}">`;
+}
+
+export function renderTeamIntro(teamData) {
+  return `                <p>${renderInlineBold(teamData?.intro)}</p>`;
+}
+
+export function renderTeamHighlights(teamData) {
+  const highlights = Array.isArray(teamData?.highlights) ? teamData.highlights : [];
+  const itemsHtml = highlights
+    .map(
+      (item) =>
+        `                    <li><i class="fas fa-check-circle"></i> <strong>${escapeHtml(item.label)}:</strong> ${escapeHtml(item.description)}</li>`
+    )
+    .join('\n');
+  return [
+    `                <ul class="trust-list">`,
+    itemsHtml,
+    `                </ul>`,
+  ].join('\n');
+}
+
+export function renderTeamPhoto(teamData, useLindsayAlt = false) {
+  const src = normalizeAssetPath(teamData?.photo || '/pai/team2.webp');
+  const alt = useLindsayAlt
+    ? teamData?.lindsay_photo_alt || teamData?.photo_alt
+    : teamData?.photo_alt;
+  return [
+    `            <div class="trust-img">`,
+    `                <img src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" loading="lazy" width="600" height="400">`,
+    `            </div>`,
+  ].join('\n');
+}
+
 function readJson(filename) {
   const filePath = path.join(CONTENT_DIR, filename);
   if (!fs.existsSync(filePath)) {
@@ -86,38 +141,51 @@ function readJson(filename) {
   }
 }
 
-export function renderAnnouncement(data) {
-  const message = String(data?.message ?? '').trim();
-  if (!data?.enabled || !message) {
+function renderBannerCta(label, action, customUrl, className) {
+  const cleanLabel = String(label ?? '').trim();
+  const cleanAction = String(action ?? 'none');
+  if (!cleanLabel || cleanAction === 'none') {
     return '';
   }
 
-  const style = data.style === 'dark' ? 'dark' : 'yellow';
-  const iconClass = ANNOUNCEMENT_ICONS[data.icon] ?? '';
+  if (cleanAction === 'quote_modal') {
+    return `<a href="#contact" onclick="openModal(); return false;" class="${className}">${escapeHtml(cleanLabel)}</a>`;
+  }
+  if (cleanAction === 'call') {
+    return `<a href="tel:7053447770" class="${className}">${escapeHtml(cleanLabel)}</a>`;
+  }
+  if (cleanAction === 'awards' || cleanAction === 'services' || cleanAction === 'projects') {
+    return `<a href="#${cleanAction}" class="${className}">${escapeHtml(cleanLabel)}</a>`;
+  }
+  if (cleanAction === 'custom_url') {
+    const safeUrl = sanitizeUrl(customUrl);
+    if (safeUrl) {
+      const isExternal = /^https?:\/\//i.test(safeUrl);
+      const targetAttrs = isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
+      return `<a href="${escapeHtml(safeUrl)}"${targetAttrs} class="${className}">${escapeHtml(cleanLabel)}</a>`;
+    }
+  }
+  return '';
+}
+
+export function renderAnnouncement(data) {
+  const bar = data?.top_bar ?? data;
+  const message = String(bar?.message ?? '').trim();
+  if (!bar?.enabled || !message) {
+    return '';
+  }
+
+  const style = bar.style === 'dark' ? 'dark' : 'yellow';
+  const iconClass = ANNOUNCEMENT_ICONS[bar.icon] ?? '';
   const iconHtml = iconClass
     ? `<i class="${iconClass} announcement-bar__icon" aria-hidden="true"></i>`
     : '';
-
-  const label = String(data.link_label ?? '').trim();
-  const action = String(data.link_action ?? 'none');
-  let ctaHtml = '';
-
-  if (label && action !== 'none') {
-    if (action === 'quote_modal') {
-      ctaHtml = `<a href="#contact" onclick="openModal(); return false;" class="announcement-bar__cta">${escapeHtml(label)}</a>`;
-    } else if (action === 'call') {
-      ctaHtml = `<a href="tel:7053447770" class="announcement-bar__cta">${escapeHtml(label)}</a>`;
-    } else if (action === 'awards' || action === 'services' || action === 'projects') {
-      ctaHtml = `<a href="#${action}" class="announcement-bar__cta">${escapeHtml(label)}</a>`;
-    } else if (action === 'custom_url') {
-      const safeUrl = sanitizeUrl(data.custom_url);
-      if (safeUrl) {
-        const isExternal = /^https?:\/\//i.test(safeUrl);
-        const targetAttrs = isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
-        ctaHtml = `<a href="${escapeHtml(safeUrl)}"${targetAttrs} class="announcement-bar__cta">${escapeHtml(label)}</a>`;
-      }
-    }
-  }
+  const ctaHtml = renderBannerCta(
+    bar.link_label,
+    bar.link_action,
+    bar.custom_url,
+    'announcement-bar__cta'
+  );
 
   return [
     `    <div class="announcement-bar announcement-bar--${style}" role="region" aria-label="Announcement">`,
@@ -131,44 +199,77 @@ export function renderAnnouncement(data) {
     .join('\n');
 }
 
-export function renderAwardsBanner(awardsData) {
-  if (!awardsData?.show_hero_banner) {
+export function renderFeatureBanner(announcementData, awardsData) {
+  const banner = announcementData?.feature_banner;
+  const headline = String(banner?.headline ?? '').trim();
+  if (!banner?.enabled || !headline) {
     return '';
   }
 
-  const years = Array.isArray(awardsData.years) ? awardsData.years : [];
-  const totalAwards = years.reduce(
-    (sum, year) => sum + (Array.isArray(year.items) ? year.items.length : 0),
-    0
+  const iconClass = ANNOUNCEMENT_ICONS[banner.icon] ?? '';
+  const iconHtml = iconClass
+    ? [
+        `                <div class="feature-banner__icon" aria-hidden="true">`,
+        `                    <i class="${iconClass}"></i>`,
+        `                </div>`,
+      ].join('\n')
+    : '';
+
+  const subtext = String(banner.subtext ?? '').trim();
+  let highlightText = '';
+  if (banner.append_award_totals) {
+    const years = Array.isArray(awardsData?.years) ? awardsData.years : [];
+    const totalAwards = years.reduce(
+      (sum, year) => sum + (Array.isArray(year.items) ? year.items.length : 0),
+      0
+    );
+    const yearsCount = years.length;
+    if (totalAwards > 0 && yearsCount > 0) {
+      highlightText = `${totalAwards} Award${totalAwards === 1 ? '' : 's'} Over ${yearsCount} Consecutive Year${yearsCount === 1 ? '' : 's'}`;
+    }
+  } else {
+    highlightText = String(banner.highlight_text ?? '').trim();
+  }
+
+  const sublineParts = [];
+  if (subtext) sublineParts.push(escapeHtml(subtext));
+  if (highlightText) {
+    sublineParts.push(`<strong class="feature-banner__highlight">${escapeHtml(highlightText)}</strong>`);
+  }
+  const sublineHtml =
+    sublineParts.length > 0
+      ? [
+          `                    <div class="feature-banner__subtext">`,
+          `                        ${sublineParts.join(' • ')}`,
+          `                    </div>`,
+        ].join('\n')
+      : '';
+
+  const ctaHtml = renderBannerCta(
+    banner.button_label,
+    banner.button_action,
+    banner.custom_url,
+    'btn btn-primary feature-banner__cta'
   );
-  const yearsCount = years.length;
-  const headline = String(awardsData.banner_headline ?? '').trim();
-  const subtext = String(awardsData.banner_subtext ?? '').trim();
-  const summarySpan = `<strong style="color: var(--primary-color);">${totalAwards} Award${totalAwards === 1 ? '' : 's'} Over ${yearsCount} Consecutive Year${yearsCount === 1 ? '' : 's'}</strong>`;
-  const sublineHtml = subtext ? `${escapeHtml(subtext)} • ${summarySpan}` : summarySpan;
 
   return [
-    `    <aside class="awards-callout-banner" style="background: linear-gradient(135deg, #1f2937 0%, #111827 100%); color: #fff; border-top: 2px solid #374151; border-bottom: 4px solid var(--primary-color); padding: 16px 0; text-align: center;">`,
-    `        <div class="container" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px;">`,
-    `            <div style="display: inline-flex; align-items: center; gap: 12px; text-align: left;">`,
-    `                <div style="background: var(--primary-color); color: #222; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; box-shadow: 0 0 14px rgba(251, 192, 45, 0.45);">`,
-    `                    <i class="fas fa-trophy"></i>`,
-    `                </div>`,
+    `    <aside class="awards-callout-banner feature-banner" role="region" aria-label="Featured announcement">`,
+    `        <div class="container feature-banner__inner">`,
+    `            <div class="feature-banner__body">`,
+    iconHtml || null,
     `                <div>`,
-    `                    <div style="font-family: 'Montserrat', sans-serif; font-size: 1.05rem; font-weight: 800; color: #fff; letter-spacing: 0.5px; text-transform: uppercase; line-height: 1.2;">`,
+    `                    <div class="feature-banner__headline">`,
     `                        ${escapeHtml(headline)}`,
     `                    </div>`,
-    `                    <div style="font-size: 0.88rem; color: #d1d5db; margin-top: 3px;">`,
-    `                        ${sublineHtml}`,
-    `                    </div>`,
+    sublineHtml || null,
     `                </div>`,
     `            </div>`,
-    `            <a href="#awards" class="btn btn-primary" style="padding: 8px 18px; font-size: 0.85rem; border-radius: 50px; font-weight: 700; white-space: nowrap;">`,
-    `                See All ${totalAwards} Awards &darr;`,
-    `            </a>`,
+    ctaHtml ? `            ${ctaHtml}` : null,
     `        </div>`,
     `    </aside>`,
-  ].join('\n');
+  ]
+    .filter(Boolean)
+    .join('\n');
 }
 
 export function renderServices(data) {
@@ -247,16 +348,8 @@ export function renderProjects(data) {
   ].join('\n');
 }
 
-export function renderAwards(data) {
-  const years = Array.isArray(data?.years) ? data.years : [];
-  const totalAwards = years.reduce(
-    (sum, year) => sum + (Array.isArray(year.items) ? year.items.length : 0),
-    0
-  );
-  const yearsCount = years.length;
-  const quoteText = String(data?.quote ?? '').replace(/^["“]+|["”]+$/g, '');
-
-  const badgesHtml = years
+function renderAwardCards(years) {
+  return years
     .map((yearObj) => {
       const items = Array.isArray(yearObj.items) ? yearObj.items : [];
       const count = items.length;
@@ -294,6 +387,17 @@ export function renderAwards(data) {
       ].join('\n');
     })
     .join('\n\n');
+}
+
+export function renderAwards(data) {
+  const years = Array.isArray(data?.years) ? data.years : [];
+  const totalAwards = years.reduce(
+    (sum, year) => sum + (Array.isArray(year.items) ? year.items.length : 0),
+    0
+  );
+  const yearsCount = years.length;
+  const quoteText = String(data?.quote ?? '').replace(/^["“]+|["”]+$/g, '');
+  const badgesHtml = renderAwardCards(years);
 
   return [
     `        <div class="container">`,
@@ -318,7 +422,33 @@ export function renderAwards(data) {
   ].join('\n');
 }
 
-export function renderCommunity(data) {
+export function renderLindsayAwards(data) {
+  const years = Array.isArray(data?.years) ? data.years : [];
+  const totalAwards = years.reduce(
+    (sum, year) => sum + (Array.isArray(year.items) ? year.items.length : 0),
+    0
+  );
+  const yearsCount = years.length;
+  const badgesHtml = renderAwardCards(years);
+
+  return [
+    `        <div class="container">`,
+    `            <div class="awards-split-layout">`,
+    `                <div class="awards-intro-side">`,
+    `                    <p class="community-subtitle">Award Winning Service</p>`,
+    `                    <h2>Lindsay's Choice for Electrical</h2>`,
+    `                    <p>${totalAwards} Award${totalAwards === 1 ? '' : 's'}. ${yearsCount} Year${yearsCount === 1 ? '' : 's'} Running.<br>Thank you for making us your #1 choice.</p>`,
+    `                    <i class="fas fa-trophy intro-big-icon"></i>`,
+    `                </div>`,
+    `                <div class="awards-grid-badges">`,
+    badgesHtml,
+    `                </div>`,
+    `            </div>`,
+    `        </div>`,
+  ].join('\n');
+}
+
+export function renderCommunityHighlightBox(data) {
   const iconClass = COMMUNITY_ICONS[data?.highlight_icon] ?? 'fas fa-hands-helping';
   const linkLabel = String(data?.link_label ?? '').trim();
   const safeUrl = sanitizeUrl(data?.link_url);
@@ -329,17 +459,23 @@ export function renderCommunity(data) {
       : '';
 
   return [
-    `                <div class="col-flex community-text">`,
-    `                    <p class="community-subtitle">Giving Back</p>`,
-    `                    <h2>Community Impact</h2>`,
-    `                    <p>${renderInlineBold(data?.intro)}</p>`,
-    ``,
     `                    <div class="community-highlight highlight-box">`,
     `                        <h3 class="highlight-title">`,
     `                            <i class="${iconClass} highlight-icon"></i> ${escapeHtml(data?.highlight_title)}`,
     `                        </h3>`,
     `                        <p class="highlight-text">${renderInlineBold(data?.highlight_text)}</p>${linkHtml}`,
     `                    </div>`,
+  ].join('\n');
+}
+
+export function renderCommunity(data) {
+  return [
+    `                <div class="col-flex community-text">`,
+    `                    <p class="community-subtitle">Giving Back</p>`,
+    `                    <h2>Community Impact</h2>`,
+    `                    <p>${renderInlineBold(data?.intro)}</p>`,
+    ``,
+    renderCommunityHighlightBox(data),
     `                </div>`,
   ].join('\n');
 }
@@ -439,10 +575,20 @@ export function replaceMarkerBlock(html, key, renderedContent, eol = '\n') {
 export function buildHtml(html, content) {
   const eol = html.includes('\r\n') ? '\r\n' : '\n';
   let result = html;
+  result = replaceMarkerBlock(result, 'og-image', renderOgImage(content.team), eol);
+  result = replaceMarkerBlock(result, 'twitter-image', renderTwitterImage(content.team), eol);
   result = replaceMarkerBlock(result, 'announcement', renderAnnouncement(content.announcement), eol);
-  result = replaceMarkerBlock(result, 'awards-banner', renderAwardsBanner(content.awards), eol);
+  result = replaceMarkerBlock(
+    result,
+    'feature-banner',
+    renderFeatureBanner(content.announcement, content.awards),
+    eol
+  );
   result = replaceMarkerBlock(result, 'services', renderServices(content.services), eol);
   result = replaceMarkerBlock(result, 'projects', renderProjects(content.projects), eol);
+  result = replaceMarkerBlock(result, 'team-intro', renderTeamIntro(content.team), eol);
+  result = replaceMarkerBlock(result, 'team-highlights', renderTeamHighlights(content.team), eol);
+  result = replaceMarkerBlock(result, 'team-photo', renderTeamPhoto(content.team, false), eol);
   result = replaceMarkerBlock(result, 'awards', renderAwards(content.awards), eol);
   result = replaceMarkerBlock(result, 'community', renderCommunity(content.community), eol);
   result = replaceMarkerBlock(result, 'reviews', renderReviews(content.reviews), eol);
@@ -450,10 +596,27 @@ export function buildHtml(html, content) {
   return result;
 }
 
+export function buildLindsayHtml(html, content) {
+  const eol = html.includes('\r\n') ? '\r\n' : '\n';
+  let result = html;
+  result = replaceMarkerBlock(result, 'og-image', renderOgImage(content.team), eol);
+  result = replaceMarkerBlock(result, 'twitter-image', renderTwitterImage(content.team), eol);
+  result = replaceMarkerBlock(result, 'announcement', renderAnnouncement(content.announcement), eol);
+  result = replaceMarkerBlock(result, 'lindsay-team-photo', renderTeamPhoto(content.team, true), eol);
+  result = replaceMarkerBlock(result, 'lindsay-awards', renderLindsayAwards(content.awards), eol);
+  result = replaceMarkerBlock(
+    result,
+    'lindsay-community-highlight',
+    renderCommunityHighlightBox(content.community),
+    eol
+  );
+  return result;
+}
+
 export function main() {
-  const html = fs.readFileSync(INDEX_PATH, 'utf8');
   const content = {
     announcement: readJson('announcement.json'),
+    team: readJson('team.json'),
     services: readJson('services.json'),
     projects: readJson('projects.json'),
     awards: readJson('awards.json'),
@@ -462,12 +625,20 @@ export function main() {
     faq: readJson('faq.json'),
   };
 
-  const nextHtml = buildHtml(html, content);
-  if (nextHtml !== html) {
-    fs.writeFileSync(INDEX_PATH, nextHtml, 'utf8');
-    console.log('Updated index.html from content/*.json');
-  } else {
-    console.log('index.html is already up to date');
+  const targets = [
+    { path: INDEX_PATH, label: 'index.html', build: buildHtml },
+    { path: LINDSAY_PATH, label: 'lindsay-electrician.html', build: buildLindsayHtml },
+  ];
+
+  for (const target of targets) {
+    const current = fs.readFileSync(target.path, 'utf8');
+    const next = target.build(current, content);
+    if (next !== current) {
+      fs.writeFileSync(target.path, next, 'utf8');
+      console.log(`Updated ${target.label} from content/*.json`);
+    } else {
+      console.log(`${target.label} is already up to date`);
+    }
   }
 }
 
