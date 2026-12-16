@@ -520,6 +520,18 @@
       "description": "Update the Community Impact section—or repurpose its headings, copy, icons, and spotlight card for another topic like Hiring, Seasonal News, or Local Events (synced to both pages).",
       "fields": [
         {
+          "label": "Section Layout",
+          "name": "layout",
+          "widget": "select",
+          "default": "text_left",
+          "dropdown_threshold": 5,
+          "options": [
+            { "label": "◧  Text Left  |  Photo / Icon Box Right", "value": "text_left" },
+            { "label": "◨  Photo / Icon Box Left  |  Text Right", "value": "image_left" }
+          ],
+          "hint": "Desktop layout: [ Text ] [ Box ]  or  [ Box ] [ Text ]. Stacks cleanly on mobile."
+        },
+        {
           "label": "Small Eyebrow Label (Optional)",
           "name": "subtitle",
           "widget": "string",
@@ -614,7 +626,7 @@
           "hint": "Full https:// URL (or a page path like /lindsay-electrician.html). Leave blank to hide the link."
         },
         {
-          "label": "Right-Side Card Type",
+          "label": "Feature Card Type",
           "name": "card_type",
           "widget": "select",
           "default": "icon",
@@ -625,7 +637,7 @@
           "hint": "Choose between the dark icon + text card or a photo."
         },
         {
-          "label": "Right-Side Card Icon (Icon Mode)",
+          "label": "Feature Card Icon (Icon Mode)",
           "name": "card_icon",
           "widget": "select",
           "default": "hands-helping",
@@ -647,7 +659,7 @@
           ]
         },
         {
-          "label": "Right-Side Card Line 1 (Icon Mode)",
+          "label": "Feature Card Line 1 (Icon Mode)",
           "name": "card_line_1",
           "widget": "string",
           "required": false,
@@ -656,10 +668,10 @@
             "^.{0,40}$",
             "Line 1 must be 40 characters or fewer."
           ],
-          "hint": "Used when Right-Side Card Type is 'Icon & Bold Text Card'."
+          "hint": "Used when Feature Card Type is 'Icon & Bold Text Card'."
         },
         {
-          "label": "Right-Side Card Line 2 (Icon Mode, Optional)",
+          "label": "Feature Card Line 2 (Icon Mode, Optional)",
           "name": "card_line_2",
           "widget": "string",
           "required": false,
@@ -670,13 +682,13 @@
           ]
         },
         {
-          "label": "Right-Side Photo (Photo Mode)",
+          "label": "Feature Photo (Photo Mode)",
           "name": "card_photo",
           "widget": "image",
           "required": false,
           "media_folder": "/pai",
           "public_folder": "/pai",
-          "hint": "Used when Right-Side Card Type is 'Photo Card'. Landscape photos (approx. 3:2) look best; automatically converted to WebP."
+          "hint": "Used when Feature Card Type is 'Photo Card'. Landscape photos (approx. 3:2) look best; automatically converted to WebP."
         },
         {
           "label": "Photo Description / SEO Alt Text (Photo Mode)",

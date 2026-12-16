@@ -517,8 +517,11 @@ export function renderCommunity(data) {
     ].join('\n');
   }
 
+  const rowClass =
+    data?.layout === 'image_left' ? 'community-row community-row--reverse' : 'community-row';
+
   return [
-    `            <div class="community-row">`,
+    `            <div class="${rowClass}">`,
     `                <div class="col-flex community-text">`,
     subtitle ? `                    <p class="community-subtitle">${escapeHtml(subtitle)}</p>` : null,
     `                    <h2>${escapeHtml(heading)}</h2>`,

@@ -617,6 +617,10 @@ header {
    10. COMMUNITY SECTION
    ========================================= */
 .community-row { display:flex; flex-wrap:wrap; align-items:center; gap:40px; }
+.community-row--reverse { flex-direction: row-reverse; }
+@media (max-width: 768px) {
+    .community-row--reverse { flex-direction: column; }
+}
 .col-flex { flex: 1; min-width: 300px; }
 .community-subtitle { color:var(--primary-color); font-weight:bold; text-transform:uppercase; margin-bottom:10px; }
 
