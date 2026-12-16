@@ -4,15 +4,33 @@
   "years": [
     {
       "year": 2026,
-      "highlight_badge": "Just Announced!",
+      "highlight_badge": "Thank You!",
       "expanded_by_default": true,
       "items": [
-        { "category": "Home Improvements & Renovations", "rank": "PLATINUM" },
-        { "category": "Residential Construction", "rank": "PLATINUM" },
-        { "category": "Lighting", "rank": "PLATINUM" },
-        { "category": "Electrician", "rank": "GOLD" },
-        { "category": "General Contractors", "rank": "GOLD" },
-        { "category": "Bathroom Specialists", "rank": "GOLD" }
+        {
+          "category": "Home Improvements & Renovations",
+          "rank": "PLATINUM"
+        },
+        {
+          "category": "Residential Construction",
+          "rank": "PLATINUM"
+        },
+        {
+          "category": "Lighting",
+          "rank": "PLATINUM"
+        },
+        {
+          "category": "Electrician",
+          "rank": "GOLD"
+        },
+        {
+          "category": "General Contractors",
+          "rank": "GOLD"
+        },
+        {
+          "category": "Bathroom Specialists",
+          "rank": "GOLD"
+        }
       ]
     },
     {
@@ -20,12 +38,30 @@
       "highlight_badge": "",
       "expanded_by_default": false,
       "items": [
-        { "category": "Electrician", "rank": "PLATINUM" },
-        { "category": "Lighting", "rank": "PLATINUM" },
-        { "category": "Residential Const.", "rank": "PLATINUM" },
-        { "category": "General Contractor", "rank": "GOLD" },
-        { "category": "Home Reno", "rank": "GOLD" },
-        { "category": "Bathroom Specialist", "rank": "GOLD" }
+        {
+          "category": "Electrician",
+          "rank": "PLATINUM"
+        },
+        {
+          "category": "Lighting",
+          "rank": "PLATINUM"
+        },
+        {
+          "category": "Residential Const.",
+          "rank": "PLATINUM"
+        },
+        {
+          "category": "General Contractor",
+          "rank": "GOLD"
+        },
+        {
+          "category": "Home Reno",
+          "rank": "GOLD"
+        },
+        {
+          "category": "Bathroom Specialist",
+          "rank": "GOLD"
+        }
       ]
     },
     {
@@ -33,10 +69,22 @@
       "highlight_badge": "",
       "expanded_by_default": false,
       "items": [
-        { "category": "General Contractor", "rank": "PLATINUM" },
-        { "category": "Lighting", "rank": "PLATINUM" },
-        { "category": "Home Reno", "rank": "GOLD" },
-        { "category": "Electrician", "rank": "SILVER" }
+        {
+          "category": "General Contractor",
+          "rank": "PLATINUM"
+        },
+        {
+          "category": "Lighting",
+          "rank": "PLATINUM"
+        },
+        {
+          "category": "Home Reno",
+          "rank": "GOLD"
+        },
+        {
+          "category": "Electrician",
+          "rank": "SILVER"
+        }
       ]
     },
     {
@@ -44,8 +92,14 @@
       "highlight_badge": "",
       "expanded_by_default": false,
       "items": [
-        { "category": "Electrician", "rank": "PLATINUM" },
-        { "category": "Lighting", "rank": "PLATINUM" }
+        {
+          "category": "Electrician",
+          "rank": "PLATINUM"
+        },
+        {
+          "category": "Lighting",
+          "rank": "PLATINUM"
+        }
       ]
     },
     {
@@ -53,8 +107,14 @@
       "highlight_badge": "",
       "expanded_by_default": false,
       "items": [
-        { "category": "Electrician", "rank": "PLATINUM" },
-        { "category": "Lighting", "rank": "PLATINUM" }
+        {
+          "category": "Electrician",
+          "rank": "PLATINUM"
+        },
+        {
+          "category": "Lighting",
+          "rank": "PLATINUM"
+        }
       ]
     }
   ]
