@@ -48,7 +48,7 @@ This repository uses a zero-SaaS, Git-backed setup:
    - **Recent Projects** — upload photos (automatically converted to fast WebP), write a short SEO description, title, and caption.
    - **Client Reviews** — add or update customer testimonials.
    - **Awards** — add new award years/wins (totals update automatically across both pages).
-   - **Community Impact** — update the local initiative highlight box across both pages.
+   - **Community / Spotlight** — customize all headings, intro text, highlight box, icons, and the right-side feature card (keep as Community Impact or repurpose for Hiring, Seasonal News, or Local Events across both pages).
    - **Services Lists** — update bullet points in Electrical, General Contracting, and Construction.
    - **FAQs** — add or update Q&As.
 3. Click **Save** (top right). The live website automatically updates within about 30–60 seconds.

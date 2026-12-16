@@ -31,6 +31,13 @@ const COMMUNITY_ICONS = {
   users: 'fas fa-users',
   star: 'fas fa-star',
   'calendar-alt': 'fas fa-calendar-alt',
+  bullhorn: 'fas fa-bullhorn',
+  bolt: 'fas fa-bolt',
+  tools: 'fas fa-tools',
+  home: 'fas fa-home',
+  trophy: 'fas fa-trophy',
+  handshake: 'fas fa-handshake',
+  'info-circle': 'fas fa-info-circle',
 };
 
 const SERVICE_ICONS = {
@@ -469,15 +476,35 @@ export function renderCommunityHighlightBox(data) {
 }
 
 export function renderCommunity(data) {
+  const subtitle = String(data?.subtitle ?? '').trim();
+  const heading = String(data?.heading ?? 'Community Impact').trim();
+  const cardIconClass = COMMUNITY_ICONS[data?.card_icon] ?? 'fas fa-hands-helping';
+  const cardLine1 = String(data?.card_line_1 ?? '').trim();
+  const cardLine2 = String(data?.card_line_2 ?? '').trim();
+  const cardHeadingHtml = [escapeHtml(cardLine1), cardLine2 ? escapeHtml(cardLine2) : null]
+    .filter(Boolean)
+    .join('<br>');
+
   return [
+    `            <div class="community-row">`,
     `                <div class="col-flex community-text">`,
-    `                    <p class="community-subtitle">Giving Back</p>`,
-    `                    <h2>Community Impact</h2>`,
+    subtitle ? `                    <p class="community-subtitle">${escapeHtml(subtitle)}</p>` : null,
+    `                    <h2>${escapeHtml(heading)}</h2>`,
     `                    <p>${renderInlineBold(data?.intro)}</p>`,
     ``,
     renderCommunityHighlightBox(data),
     `                </div>`,
-  ].join('\n');
+    ``,
+    `                <div class="col-flex text-center">`,
+    `                    <div class="community-card">`,
+    `                        <i class="${cardIconClass} community-icon"></i>`,
+    `                        <h3 class="text-white">${cardHeadingHtml}</h3>`,
+    `                    </div>`,
+    `                </div>`,
+    `            </div>`,
+  ]
+    .filter((line) => line !== null)
+    .join('\n');
 }
 
 export function renderReviews(data) {
@@ -604,12 +631,7 @@ export function buildLindsayHtml(html, content) {
   result = replaceMarkerBlock(result, 'announcement', renderAnnouncement(content.announcement), eol);
   result = replaceMarkerBlock(result, 'lindsay-team-photo', renderTeamPhoto(content.team, true), eol);
   result = replaceMarkerBlock(result, 'lindsay-awards', renderLindsayAwards(content.awards), eol);
-  result = replaceMarkerBlock(
-    result,
-    'lindsay-community-highlight',
-    renderCommunityHighlightBox(content.community),
-    eol
-  );
+  result = replaceMarkerBlock(result, 'community', renderCommunity(content.community), eol);
   return result;
 }
 

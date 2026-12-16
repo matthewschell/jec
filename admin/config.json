@@ -514,11 +514,34 @@
     },
     {
       "name": "community",
-      "label": "Community Impact",
+      "label": "Community / Spotlight",
       "icon": "volunteer_activism",
       "file": "content/community.json",
-      "description": "Update the \"Community Impact\" section and featured initiative box (synced to both pages).",
+      "description": "Update the Community Impact section—or repurpose its headings, copy, icons, and spotlight card for another topic like Hiring, Seasonal News, or Local Events (synced to both pages).",
       "fields": [
+        {
+          "label": "Small Eyebrow Label (Optional)",
+          "name": "subtitle",
+          "widget": "string",
+          "required": false,
+          "default": "Giving Back",
+          "pattern": [
+            "^.{0,40}$",
+            "Eyebrow label must be 40 characters or fewer."
+          ],
+          "hint": "Small gold label above the heading (e.g. \"Giving Back\", \"Now Hiring\", \"Community News\"). Leave blank to hide."
+        },
+        {
+          "label": "Section Heading",
+          "name": "heading",
+          "widget": "string",
+          "required": true,
+          "default": "Community Impact",
+          "pattern": [
+            "^.{2,60}$",
+            "Section heading must be 60 characters or fewer."
+          ]
+        },
         {
           "label": "Intro Paragraph",
           "name": "intro",
@@ -542,7 +565,14 @@
             { "label": "Environment / Leaf", "value": "leaf" },
             { "label": "Community / People", "value": "users" },
             { "label": "Star / Event", "value": "star" },
-            { "label": "Calendar", "value": "calendar-alt" }
+            { "label": "Calendar", "value": "calendar-alt" },
+            { "label": "Announcement (Bullhorn)", "value": "bullhorn" },
+            { "label": "Electrical (Bolt)", "value": "bolt" },
+            { "label": "Tools / Trades", "value": "tools" },
+            { "label": "Home / Residential", "value": "home" },
+            { "label": "Award (Trophy)", "value": "trophy" },
+            { "label": "Partnership (Handshake)", "value": "handshake" },
+            { "label": "Info", "value": "info-circle" }
           ]
         },
         {
@@ -581,7 +611,51 @@
           "name": "link_url",
           "widget": "string",
           "required": false,
-          "hint": "Full https:// URL (for example, a Facebook event post). Leave blank to hide the link."
+          "hint": "Full https:// URL (or a page path like /lindsay-electrician.html). Leave blank to hide the link."
+        },
+        {
+          "label": "Right-Side Card Icon",
+          "name": "card_icon",
+          "widget": "select",
+          "default": "hands-helping",
+          "options": [
+            { "label": "Helping Hands", "value": "hands-helping" },
+            { "label": "Clean Up (Trash / Recycling)", "value": "trash-alt" },
+            { "label": "Heart / Charity", "value": "heart" },
+            { "label": "Environment / Leaf", "value": "leaf" },
+            { "label": "Community / People", "value": "users" },
+            { "label": "Star / Event", "value": "star" },
+            { "label": "Calendar", "value": "calendar-alt" },
+            { "label": "Announcement (Bullhorn)", "value": "bullhorn" },
+            { "label": "Electrical (Bolt)", "value": "bolt" },
+            { "label": "Tools / Trades", "value": "tools" },
+            { "label": "Home / Residential", "value": "home" },
+            { "label": "Award (Trophy)", "value": "trophy" },
+            { "label": "Partnership (Handshake)", "value": "handshake" },
+            { "label": "Info", "value": "info-circle" }
+          ]
+        },
+        {
+          "label": "Right-Side Card Line 1",
+          "name": "card_line_1",
+          "widget": "string",
+          "required": true,
+          "default": "Locally Owned.",
+          "pattern": [
+            "^.{2,40}$",
+            "Line 1 must be 40 characters or fewer."
+          ]
+        },
+        {
+          "label": "Right-Side Card Line 2 (Optional)",
+          "name": "card_line_2",
+          "widget": "string",
+          "required": false,
+          "default": "Community Driven.",
+          "pattern": [
+            "^.{0,40}$",
+            "Line 2 must be 40 characters or fewer."
+          ]
         }
       ]
     },
