@@ -1,0 +1,344 @@
+site_url: https://johnstonelectricalcontracting.com
+display_url: https://johnstonelectricalcontracting.com
+logo_url: /pai/logos/logo.webp
+
+backend:
+  name: github
+  repo: matthewschell/JEC
+  branch: main
+  base_url: https://johnstonelectricalcontracting.com
+  auth_endpoint: api/auth
+
+editor:
+  preview: false
+
+media_folder: pai/projects
+public_folder: /pai/projects
+
+media_libraries:
+  default:
+    config:
+      max_file_size: 8388608
+      transformations:
+        raster_image:
+          format: webp
+          quality: 82
+          width: 1200
+          height: 1200
+
+collections:
+  - name: site_content
+    label: Site Content
+    files:
+      - name: announcement
+        label: Top Announcement Bar
+        file: content/announcement.json
+        description: Optional banner shown at the very top of the homepage for seasonal promos, holiday hours, or notices.
+        fields:
+          - label: Show Announcement Bar
+            name: enabled
+            widget: boolean
+            default: false
+            hint: Turn ON to display the banner at the top of the homepage, or OFF to hide it.
+          - label: Banner Style
+            name: style
+            widget: select
+            default: yellow
+            options:
+              - { label: "Brand Yellow (High Visibility)", value: "yellow" }
+              - { label: "Dark Charcoal (Matches Awards Banner)", value: "dark" }
+          - label: Icon
+            name: icon
+            widget: select
+            default: bullhorn
+            options:
+              - { label: "No Icon", value: "none" }
+              - { label: "Announcement (Bullhorn)", value: "bullhorn" }
+              - { label: "Electrical (Bolt)", value: "bolt" }
+              - { label: "Scheduling (Calendar)", value: "calendar" }
+              - { label: "Award (Trophy)", value: "trophy" }
+              - { label: "Winter / Holiday", value: "snowflake" }
+              - { label: "Spring / Summer", value: "sun" }
+              - { label: "Info", value: "info" }
+          - label: Message
+            name: message
+            widget: string
+            required: true
+            pattern: ['^.{1,160}$', 'Keep the announcement under 160 characters so it fits cleanly on mobile.']
+            hint: Keep it short and clear (max 160 characters). Wrap words in **double asterisks** to bold them.
+          - label: Button Label (Optional)
+            name: link_label
+            widget: string
+            required: false
+            pattern: ['^.{0,35}$', 'Button label must be 35 characters or fewer.']
+            hint: Example: "Get a Free Quote" or "Call Now". Leave blank if no button is needed.
+          - label: Button Action
+            name: link_action
+            widget: select
+            default: quote_modal
+            options:
+              - { label: "No Button", value: "none" }
+              - { label: "Open Free Quote Form", value: "quote_modal" }
+              - { label: "Call 705-344-7770", value: "call" }
+              - { label: "Scroll to Awards", value: "awards" }
+              - { label: "Scroll to Services", value: "services" }
+              - { label: "Scroll to Projects", value: "projects" }
+              - { label: "Custom URL", value: "custom_url" }
+          - label: Custom URL (Only if Button Action is Custom URL)
+            name: custom_url
+            widget: string
+            required: false
+            hint: Enter a full https:// link or a page path like /lindsay-electrician.html.
+
+      - name: projects
+        label: Recent Projects Gallery
+        file: content/projects.json
+        description: Add, remove, or reorder photos in the "Our Recent Projects" carousel. Uploaded photos are automatically converted to fast WebP format.
+        fields:
+          - label: Section Subtitle
+            name: subtitle
+            widget: string
+            required: true
+            pattern: ['^.{1,120}$', 'Keep the subtitle under 120 characters.']
+          - label: Project Slides
+            name: items
+            widget: list
+            summary: '{{fields.title}}'
+            fields:
+              - label: Project Photo
+                name: image
+                widget: image
+                required: true
+                hint: Landscape photos (approx. 4:3) look best in the gallery.
+              - label: Image Description (SEO Alt Text)
+                name: alt
+                widget: string
+                required: true
+                pattern: ['^.{5,140}$', 'Please write a short 5-140 character description for Google & screen readers.']
+                hint: Describe what is in the photo and the town/area (helps Google Image SEO).
+              - label: Project Title
+                name: title
+                widget: string
+                required: true
+                pattern: ['^.{2,60}$', 'Project title must be 60 characters or fewer.']
+              - label: Short Caption
+                name: description
+                widget: string
+                required: true
+                pattern: ['^.{2,140}$', 'Caption must be 140 characters or fewer.']
+
+      - name: reviews
+        label: Client Reviews
+        file: content/reviews.json
+        description: Manage testimonials shown in "What Our Clients Say".
+        fields:
+          - label: Reviews
+            name: items
+            widget: list
+            summary: '{{fields.author}}'
+            fields:
+              - label: Client Quote
+                name: quote
+                widget: text
+                required: true
+                pattern: ['^[\s\S]{5,350}$', 'Keep quotes under 350 characters so cards stay balanced.']
+                hint: Do not add outer quotation marks—the site adds them automatically.
+              - label: Client Name / Initials
+                name: author
+                widget: string
+                required: true
+                pattern: ['^.{1,50}$', 'Author name must be 50 characters or fewer.']
+                hint: Example: "Sarah L." or "R.C." (the leading dash is added automatically).
+
+      - name: awards
+        label: Awards & Banner
+        file: content/awards.json
+        description: Manage the "Voted Kawartha's Best" section and top awards callout banner. Total award and year counts are calculated automatically.
+        fields:
+          - label: Show Top Awards Banner (Below Hero)
+            name: show_hero_banner
+            widget: boolean
+            default: true
+          - label: Top Banner Headline
+            name: banner_headline
+            widget: string
+            required: true
+            pattern: ['^.{1,100}$', 'Headline must be 100 characters or fewer.']
+          - label: Top Banner Subtext
+            name: banner_subtext
+            widget: string
+            required: true
+            pattern: ['^.{1,100}$', 'Subtext must be 100 characters or fewer.']
+            hint: The total award & year count is appended automatically after this text.
+          - label: Thank-You Note Quote
+            name: quote
+            widget: text
+            required: true
+            pattern: ['^[\s\S]{5,300}$', 'Keep the thank-you note under 300 characters.']
+          - label: Thank-You Signature
+            name: quote_attribution
+            widget: string
+            required: true
+            pattern: ['^.{2,60}$', 'Signature must be 60 characters or fewer.']
+          - label: Award Years
+            name: years
+            widget: list
+            summary: '{{fields.year}}'
+            fields:
+              - label: Year
+                name: year
+                widget: number
+                value_type: int
+                min: 2015
+                max: 2100
+                required: true
+              - label: Highlight Pill (Optional)
+                name: highlight_badge
+                widget: string
+                required: false
+                pattern: ['^.{0,25}$', 'Keep the highlight pill under 25 characters.']
+                hint: Example: "Just Announced!" (highlights the card with a gold border). Leave blank for older years.
+              - label: Expanded by Default
+                name: expanded_by_default
+                widget: boolean
+                default: false
+              - label: Awards Won This Year
+                name: items
+                widget: list
+                summary: '{{fields.category}} ({{fields.rank}})'
+                fields:
+                  - label: Category
+                    name: category
+                    widget: string
+                    required: true
+                    pattern: ['^.{2,60}$', 'Category name must be 60 characters or fewer.']
+                  - label: Rank
+                    name: rank
+                    widget: select
+                    default: PLATINUM
+                    options:
+                      - PLATINUM
+                      - GOLD
+                      - SILVER
+                      - BRONZE
+
+      - name: community
+        label: Community Impact
+        file: content/community.json
+        description: Update the "Community Impact" section and featured initiative box.
+        fields:
+          - label: Intro Paragraph
+            name: intro
+            widget: text
+            required: true
+            pattern: ['^[\s\S]{10,400}$', 'Keep the intro paragraph under 400 characters.']
+            hint: Wrap words in **double asterisks** to bold them (e.g. **Kawartha Lakes**).
+          - label: Highlight Box Icon
+            name: highlight_icon
+            widget: select
+            default: trash-alt
+            options:
+              - { label: "Clean Up (Trash / Recycling)", value: "trash-alt" }
+              - { label: "Helping Hands", value: "hands-helping" }
+              - { label: "Heart / Charity", value: "heart" }
+              - { label: "Environment / Leaf", value: "leaf" }
+              - { label: "Community / People", value: "users" }
+              - { label: "Star / Event", value: "star" }
+              - { label: "Calendar", value: "calendar-alt" }
+          - label: Highlight Box Title
+            name: highlight_title
+            widget: string
+            required: true
+            pattern: ['^.{2,70}$', 'Title must be 70 characters or fewer.']
+          - label: Highlight Box Text
+            name: highlight_text
+            widget: text
+            required: true
+            pattern: ['^[\s\S]{10,450}$', 'Keep the highlight text under 450 characters.']
+            hint: Wrap words in **double asterisks** to bold them.
+          - label: Link Text (Optional)
+            name: link_label
+            widget: string
+            required: false
+            pattern: ['^.{0,60}$', 'Link text must be 60 characters or fewer.']
+          - label: Link URL (Optional)
+            name: link_url
+            widget: string
+            required: false
+            hint: Full https:// URL (for example, a Facebook event post). Leave blank to hide the link.
+
+      - name: faq
+        label: Frequently Asked Questions
+        file: content/faq.json
+        description: Add, edit, or reorder questions in the FAQ accordion. The "Still have questions?" card stays anchored automatically.
+        fields:
+          - label: Section Subtitle
+            name: subtitle
+            widget: string
+            required: true
+            pattern: ['^.{1,140}$', 'Keep the subtitle under 140 characters.']
+          - label: Questions & Answers
+            name: items
+            widget: list
+            summary: '{{fields.question}}'
+            fields:
+              - label: Question
+                name: question
+                widget: string
+                required: true
+                pattern: ['^.{5,120}$', 'Keep questions under 120 characters.']
+              - label: Answer
+                name: answer
+                widget: text
+                required: true
+                pattern: ['^[\s\S]{10,700}$', 'Keep answers under 700 characters.']
+                hint: Wrap words in **double asterisks** to bold them.
+
+      - name: services
+        label: Services Lists
+        file: content/services.json
+        description: Edit the bullet points inside the Electrical, General Contracting, and Construction cards.
+        fields:
+          - label: Section Subtitle
+            name: subtitle
+            widget: string
+            required: true
+            pattern: ['^.{1,140}$', 'Keep the subtitle under 140 characters.']
+          - label: Service Cards
+            name: categories
+            widget: list
+            allow_add: false
+            allow_delete: false
+            summary: '{{fields.title}}'
+            fields:
+              - label: Anchor ID (Locked)
+                name: id
+                widget: hidden
+              - label: Card Icon (Locked)
+                name: icon
+                widget: hidden
+              - label: Card Title
+                name: title
+                widget: string
+                required: true
+                pattern: ['^.{2,40}$', 'Card title must be 40 characters or fewer.']
+              - label: Bullet Items
+                name: items
+                widget: list
+                summary: '{{fields.label}}'
+                fields:
+                  - label: Bold Service Name
+                    name: label
+                    widget: string
+                    required: true
+                    pattern: ['^.{2,50}$', 'Service name must be 50 characters or fewer.']
+                  - label: Short Description
+                    name: description
+                    widget: string
+                    required: true
+                    pattern: ['^.{5,140}$', 'Description must be 140 characters or fewer.']
+              - label: Bottom Note (Optional)
+                name: footer_note
+                widget: string
+                required: false
+                pattern: ['^.{0,40}$', 'Bottom note must be 40 characters or fewer.']

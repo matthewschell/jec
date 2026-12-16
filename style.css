@@ -1439,3 +1439,103 @@ input[type="file"] {
         padding: 12px !important;
     }
 }
+
+/* =========================================
+   ANNOUNCEMENT BAR (CMS-MANAGED)
+   ========================================= */
+
+.announcement-bar {
+    width: 100%;
+    font-family: 'Open Sans', Arial, sans-serif;
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.4;
+    position: relative;
+    z-index: 1001;
+}
+
+.announcement-bar--yellow {
+    background-color: var(--primary-color);
+    color: #222222;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.announcement-bar--dark {
+    background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+    color: var(--white);
+    border-bottom: 2px solid var(--primary-color);
+}
+
+.announcement-bar__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px 14px;
+    padding: 10px 0;
+    text-align: center;
+}
+
+.announcement-bar__content {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.announcement-bar__icon {
+    flex-shrink: 0;
+    font-size: 0.95rem;
+}
+
+.announcement-bar--dark .announcement-bar__icon {
+    color: var(--primary-color);
+}
+
+.announcement-bar__cta {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 50px;
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.announcement-bar--yellow .announcement-bar__cta {
+    background-color: #222222;
+    color: var(--white);
+}
+
+.announcement-bar--yellow .announcement-bar__cta:hover {
+    background-color: #111111;
+    transform: translateY(-1px);
+}
+
+.announcement-bar--dark .announcement-bar__cta {
+    background-color: var(--primary-color);
+    color: #222222;
+}
+
+.announcement-bar--dark .announcement-bar__cta:hover {
+    background-color: #e6a900;
+    transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+    .announcement-bar {
+        font-size: 0.84rem;
+    }
+
+    .announcement-bar__inner {
+        padding: 8px 0;
+        gap: 6px 10px;
+    }
+
+    .announcement-bar__cta {
+        font-size: 0.75rem;
+        padding: 4px 12px;
+    }
+}

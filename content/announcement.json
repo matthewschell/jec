@@ -1,0 +1,9 @@
+{
+  "enabled": false,
+  "style": "yellow",
+  "icon": "bullhorn",
+  "message": "Now booking Spring electrical & renovation projects across Kawartha Lakes!",
+  "link_label": "Get a Free Quote",
+  "link_action": "quote_modal",
+  "custom_url": ""
+}

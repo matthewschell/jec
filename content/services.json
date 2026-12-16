@@ -1,0 +1,101 @@
+{
+  "subtitle": "Professional services across Lindsay, Little Britain, Woodville, Cannington, and surrounding areas.",
+  "categories": [
+    {
+      "id": "electrical",
+      "icon": "fa-plug",
+      "title": "Electrical Services",
+      "items": [
+        {
+          "label": "Panel Upgrades (60 to 400 Amp)",
+          "description": "Safe upgrades for insurance compliance and modern usage."
+        },
+        {
+          "label": "GenerLink & Generators",
+          "description": "Certified installation for backup power during rural outages."
+        },
+        {
+          "label": "Lighting Design",
+          "description": "Pot lights (recessed), landscape lighting, and chandeliers."
+        },
+        {
+          "label": "EV Chargers",
+          "description": "Level 2 charger installation for electric vehicles."
+        },
+        {
+          "label": "Hot Tubs & Spas",
+          "description": "Safe wiring and disconnects for your backyard oasis."
+        },
+        {
+          "label": "Rewiring & Renovations",
+          "description": "Knob & tube removal and kitchen/bath rewiring."
+        }
+      ],
+      "footer_note": "And more..."
+    },
+    {
+      "id": "contracting",
+      "icon": "fa-clipboard-check",
+      "title": "General Contracting",
+      "items": [
+        {
+          "label": "Full Renovations",
+          "description": "Turnkey solutions for Kitchens, Bathrooms, and Basements."
+        },
+        {
+          "label": "Project Management",
+          "description": "coordinating trades and timelines for a stress-free experience."
+        },
+        {
+          "label": "Flooring & Tiling",
+          "description": "Vinyl plank, hardwood, and custom tile installation."
+        },
+        {
+          "label": "Interior Finishing",
+          "description": "Custom trim, baseboards, crown moulding, and doors."
+        },
+        {
+          "label": "Windows & Doors",
+          "description": "Energy-efficient upgrades and replacements."
+        },
+        {
+          "label": "Accessibility",
+          "description": "Modifications for safer, more accessible living spaces."
+        }
+      ],
+      "footer_note": "And more..."
+    },
+    {
+      "id": "construction",
+      "icon": "fa-hammer",
+      "title": "Construction",
+      "items": [
+        {
+          "label": "Decks & Patios",
+          "description": "Pressure-treated and composite outdoor living spaces."
+        },
+        {
+          "label": "Fences & Privacy",
+          "description": "Post hole digging and custom fence construction."
+        },
+        {
+          "label": "Structural Framing",
+          "description": "Load-bearing wall removal, beams, and new framing."
+        },
+        {
+          "label": "Garages & Sheds",
+          "description": "Building detached structures and workshops from the ground up."
+        },
+        {
+          "label": "Siding & Exterior",
+          "description": "Vinyl, wood, or composite siding to protect your home."
+        },
+        {
+          "label": "Site Preparation",
+          "description": "Trenching and grading for new builds and additions."
+        }
+      ],
+      "footer_note": "And more..."
+    }
+  ]
+}

@@ -9,3 +9,10 @@
 
 /*.html
   Cache-Control: max-age=0, must-revalidate, no-cache, no-store
+
+/admin/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: max-age=0, must-revalidate, no-cache, no-store
+
+/content/*
+  X-Robots-Tag: noindex, nofollow
