@@ -4,6 +4,6 @@
   "icon": "snowflake",
   "message": "Happy Holidays and Merry Christmas from Our Family to Yours!",
   "link_label": "Get a Free Quote",
-  "link_action": "quote_modal",
+  "link_action": "none",
   "custom_url": ""
 }
