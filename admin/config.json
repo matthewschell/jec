@@ -614,7 +614,18 @@
           "hint": "Full https:// URL (or a page path like /lindsay-electrician.html). Leave blank to hide the link."
         },
         {
-          "label": "Right-Side Card Icon",
+          "label": "Right-Side Card Type",
+          "name": "card_type",
+          "widget": "select",
+          "default": "icon",
+          "options": [
+            { "label": "Icon & Bold Text Card", "value": "icon" },
+            { "label": "Photo Card", "value": "photo" }
+          ],
+          "hint": "Choose between the dark icon + text card or a photo."
+        },
+        {
+          "label": "Right-Side Card Icon (Icon Mode)",
           "name": "card_icon",
           "widget": "select",
           "default": "hands-helping",
@@ -636,18 +647,19 @@
           ]
         },
         {
-          "label": "Right-Side Card Line 1",
+          "label": "Right-Side Card Line 1 (Icon Mode)",
           "name": "card_line_1",
           "widget": "string",
-          "required": true,
+          "required": false,
           "default": "Locally Owned.",
           "pattern": [
-            "^.{2,40}$",
+            "^.{0,40}$",
             "Line 1 must be 40 characters or fewer."
-          ]
+          ],
+          "hint": "Used when Right-Side Card Type is 'Icon & Bold Text Card'."
         },
         {
-          "label": "Right-Side Card Line 2 (Optional)",
+          "label": "Right-Side Card Line 2 (Icon Mode, Optional)",
           "name": "card_line_2",
           "widget": "string",
           "required": false,
@@ -656,6 +668,37 @@
             "^.{0,40}$",
             "Line 2 must be 40 characters or fewer."
           ]
+        },
+        {
+          "label": "Right-Side Photo (Photo Mode)",
+          "name": "card_photo",
+          "widget": "image",
+          "required": false,
+          "media_folder": "/pai",
+          "public_folder": "/pai",
+          "hint": "Used when Right-Side Card Type is 'Photo Card'. Landscape photos (approx. 3:2) look best; automatically converted to WebP."
+        },
+        {
+          "label": "Photo Description / SEO Alt Text (Photo Mode)",
+          "name": "card_photo_alt",
+          "widget": "string",
+          "required": false,
+          "pattern": [
+            "^.{0,140}$",
+            "Photo description must be 140 characters or fewer."
+          ],
+          "hint": "Briefly describe the photo for Google & screen readers."
+        },
+        {
+          "label": "Optional Photo Caption (Photo Mode)",
+          "name": "card_caption",
+          "widget": "string",
+          "required": false,
+          "pattern": [
+            "^.{0,80}$",
+            "Caption must be 80 characters or fewer."
+          ],
+          "hint": "Optional short caption displayed cleanly at the bottom of the photo. Leave blank for photo only."
         }
       ]
     },

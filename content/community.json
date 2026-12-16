@@ -7,7 +7,11 @@
   "highlight_text": "We successfully hosted our **First Annual JEC Community Clean Up Day** last year! It was an incredible day bringing neighbours together to clear litter and keep our local parks and streets beautiful.",
   "link_label": "View Event Photos on Facebook →",
   "link_url": "https://www.facebook.com/share/p/1DF4X1BHmC/",
+  "card_type": "icon",
   "card_icon": "hands-helping",
   "card_line_1": "Locally Owned.",
-  "card_line_2": "Community Driven."
+  "card_line_2": "Community Driven.",
+  "card_photo": "",
+  "card_photo_alt": "",
+  "card_caption": ""
 }

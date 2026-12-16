@@ -656,6 +656,36 @@ header {
 
 .community-icon { font-size: 5rem; margin-bottom: 20px; color: var(--primary-color); }
 
+.community-card--photo {
+    padding: 0;
+    overflow: hidden;
+    position: relative;
+    height: 340px;
+    border-bottom: 4px solid var(--primary-color);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+.community-card__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.community-card__caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 28px 20px 14px;
+    background: linear-gradient(to top, rgba(17, 24, 39, 0.88) 0%, rgba(17, 24, 39, 0.45) 65%, transparent 100%);
+    color: #ffffff;
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    text-align: left;
+}
+
 /* =========================================
    11. FAQ SECTION
    ========================================= */

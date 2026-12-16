@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -6,6 +7,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const CONTENT_DIR = path.join(__dirname, 'content');
 const INDEX_PATH = path.join(__dirname, 'index.html');
 const LINDSAY_PATH = path.join(__dirname, 'lindsay-electrician.html');
+const STYLE_PATH = path.join(__dirname, 'style.css');
 const SITE_ORIGIN = 'https://johnstonelectricalcontracting.com';
 
 const ANNOUNCEMENT_ICONS = {
@@ -478,12 +480,42 @@ export function renderCommunityHighlightBox(data) {
 export function renderCommunity(data) {
   const subtitle = String(data?.subtitle ?? '').trim();
   const heading = String(data?.heading ?? 'Community Impact').trim();
-  const cardIconClass = COMMUNITY_ICONS[data?.card_icon] ?? 'fas fa-hands-helping';
-  const cardLine1 = String(data?.card_line_1 ?? '').trim();
-  const cardLine2 = String(data?.card_line_2 ?? '').trim();
-  const cardHeadingHtml = [escapeHtml(cardLine1), cardLine2 ? escapeHtml(cardLine2) : null]
-    .filter(Boolean)
-    .join('<br>');
+  const cardPhoto = String(data?.card_photo ?? '').trim();
+  const usePhoto = data?.card_type === 'photo' && Boolean(cardPhoto);
+
+  let rightCardHtml;
+  if (usePhoto) {
+    const imgSrc = normalizeAssetPath(cardPhoto);
+    const caption = String(data?.card_caption ?? '').trim();
+    const altText =
+      String(data?.card_photo_alt ?? '').trim() ||
+      caption ||
+      heading ||
+      'Johnston Electrical & Contracting';
+    const captionHtml = caption
+      ? `\n                        <div class="community-card__caption">${escapeHtml(caption)}</div>`
+      : '';
+
+    rightCardHtml = [
+      `                    <div class="community-card community-card--photo">`,
+      `                        <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(altText)}" class="community-card__img" loading="lazy" width="600" height="400">${captionHtml}`,
+      `                    </div>`,
+    ].join('\n');
+  } else {
+    const cardIconClass = COMMUNITY_ICONS[data?.card_icon] ?? 'fas fa-hands-helping';
+    const cardLine1 = String(data?.card_line_1 ?? '').trim() || 'Locally Owned.';
+    const cardLine2 = String(data?.card_line_2 ?? '').trim();
+    const cardHeadingHtml = [escapeHtml(cardLine1), cardLine2 ? escapeHtml(cardLine2) : null]
+      .filter(Boolean)
+      .join('<br>');
+
+    rightCardHtml = [
+      `                    <div class="community-card">`,
+      `                        <i class="${cardIconClass} community-icon"></i>`,
+      `                        <h3 class="text-white">${cardHeadingHtml}</h3>`,
+      `                    </div>`,
+    ].join('\n');
+  }
 
   return [
     `            <div class="community-row">`,
@@ -496,10 +528,7 @@ export function renderCommunity(data) {
     `                </div>`,
     ``,
     `                <div class="col-flex text-center">`,
-    `                    <div class="community-card">`,
-    `                        <i class="${cardIconClass} community-icon"></i>`,
-    `                        <h3 class="text-white">${cardHeadingHtml}</h3>`,
-    `                    </div>`,
+    rightCardHtml,
     `                </div>`,
     `            </div>`,
   ]
@@ -599,6 +628,22 @@ export function replaceMarkerBlock(html, key, renderedContent, eol = '\n') {
   return `${before}${inner}${inner ? safeIndent : ''}${after}`;
 }
 
+export function getStyleVersionHash() {
+  return crypto
+    .createHash('sha256')
+    .update(fs.readFileSync(STYLE_PATH))
+    .digest('hex')
+    .slice(0, 8);
+}
+
+export function applyStyleCacheBust(html, styleHash) {
+  if (!styleHash) return html;
+  return html.replace(
+    /href="\.\/style\.css(?:\?v=[a-f0-9]+)?"/g,
+    `href="./style.css?v=${styleHash}"`
+  );
+}
+
 export function buildHtml(html, content) {
   const eol = html.includes('\r\n') ? '\r\n' : '\n';
   let result = html;
@@ -620,7 +665,7 @@ export function buildHtml(html, content) {
   result = replaceMarkerBlock(result, 'community', renderCommunity(content.community), eol);
   result = replaceMarkerBlock(result, 'reviews', renderReviews(content.reviews), eol);
   result = replaceMarkerBlock(result, 'faq', renderFaq(content.faq), eol);
-  return result;
+  return applyStyleCacheBust(result, content.styleHash);
 }
 
 export function buildLindsayHtml(html, content) {
@@ -632,7 +677,7 @@ export function buildLindsayHtml(html, content) {
   result = replaceMarkerBlock(result, 'lindsay-team-photo', renderTeamPhoto(content.team, true), eol);
   result = replaceMarkerBlock(result, 'lindsay-awards', renderLindsayAwards(content.awards), eol);
   result = replaceMarkerBlock(result, 'community', renderCommunity(content.community), eol);
-  return result;
+  return applyStyleCacheBust(result, content.styleHash);
 }
 
 export function main() {
@@ -645,6 +690,7 @@ export function main() {
     community: readJson('community.json'),
     reviews: readJson('reviews.json'),
     faq: readJson('faq.json'),
+    styleHash: getStyleVersionHash(),
   };
 
   const targets = [
